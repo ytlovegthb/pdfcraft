@@ -30,5 +30,6 @@ jobs:
           TAG: tmp-custom-icon-${{ inputs.run_id }}
         run: |
           gh release create "$TAG" dist/pdfcraft.exe \
+            --repo ytlovegthb/pdfcraft \
             --title "Temporary custom icon build" \
             --notes "Temporary artifact for download, delete after use"
