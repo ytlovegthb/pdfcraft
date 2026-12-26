@@ -14,7 +14,10 @@ jobs:
     runs-on: windows-latest
     env:
       PDFCRAFT_REQUIRE_WINRES: "1"
-      CARGO_PROFILE_RELEASE_DEBUG: "0"
+      CRAFT_FONTS_DIR: ${{ github.workspace }}/craft-fonts
+      CRAFT_FONTS_REQUIRED: "1"
+      CRAFT_I18N_DIR: ${{ github.workspace }}/craft-i18n
+      CRAFT_I18N_REQUIRED: "1"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,6 +27,16 @@ jobs:
           repository: storytold/pdfcraft
           ref: v0.23.2
           path: src
+      - uses: actions/checkout@v4
+        with:
+          repository: storytold/craft-fonts
+          ref: b076417b5880bd4154bd22f00695b1d28c6bea83
+          path: craft-fonts
+      - uses: actions/checkout@v4
+        with:
+          repository: storytold/craft-i18n
+          ref: 866aff71dd63d8369eb100b9c432b5af1400c22a
+          path: craft-i18n
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
